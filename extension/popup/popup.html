@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,20 +8,24 @@
   <link rel="stylesheet" href="tailwind.css">
   <style>
     /* Reset & Base */
-    html, body {
+    html,
+    body {
       width: 360px;
-      height: 520px; /* Managed dynamically in JS for auth vs login states */
+      height: 600px;
+      /* Managed dynamically in JS for auth vs login states */
       margin: 0;
       padding: 0;
       overflow: hidden;
       box-sizing: border-box;
-      background-color: #020617; /* Slate 955 */
+      background-color: #020617;
+      /* Slate 955 */
       color: #f1f5f9;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      padding: 6px; /* Outer frame buffer to allow container corner rounding */
+      padding: 6px;
+      /* Outer frame buffer to allow container corner rounding */
     }
 
     * {
@@ -32,6 +37,7 @@
       width: 4px;
       height: 4px;
     }
+
     .scrollbar-thin::-webkit-scrollbar-thumb {
       background: #1e293b;
       border-radius: 2px;
@@ -44,10 +50,14 @@
       height: 100%;
       width: 100%;
       justify-content: space-between;
-      border-radius: 12px; /* Round the inner container */
-      overflow: hidden; /* Ensure all inner contents (header/footer) clip to rounded corners */
-      border: 1px solid #1e293b; /* Outermost border outline of the rounded card */
-      background-color: #0b0f19; /* Premium dark background color for the container */
+      border-radius: 12px;
+      /* Round the inner container */
+      overflow: hidden;
+      /* Ensure all inner contents (header/footer) clip to rounded corners */
+      border: 1px solid #1e293b;
+      /* Outermost border outline of the rounded card */
+      background-color: #0b0f19;
+      /* Premium dark background color for the container */
     }
 
     main {
@@ -62,7 +72,8 @@
     /* Header Styling */
     header {
       padding: 12px 16px;
-      background-color: #0f172a; /* Slate 900 */
+      background-color: #0f172a;
+      /* Slate 900 */
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -167,7 +178,8 @@
       height: 40px;
       padding: 0 14px;
       border-radius: 10px;
-      background-color: #0f172a; /* Slate 900 */
+      background-color: #0f172a;
+      /* Slate 900 */
       border: 1px solid #1e293b;
       color: #ffffff;
       font-size: 12.5px;
@@ -177,12 +189,14 @@
     }
 
     .input-premium::placeholder {
-      color: #475569; /* Slate 600 */
+      color: #475569;
+      /* Slate 600 */
     }
 
     .input-premium:focus {
       outline: none;
-      border-color: #6366f1; /* Indigo 500 */
+      border-color: #6366f1;
+      /* Indigo 500 */
       box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
     }
 
@@ -198,7 +212,8 @@
     }
 
     .password-wrapper input {
-      padding-right: 40px; /* Prevent text overlap with icon */
+      padding-right: 40px;
+      /* Prevent text overlap with icon */
     }
 
     #toggle-password-btn {
@@ -214,12 +229,14 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #64748b; /* Slate 500 */
+      color: #64748b;
+      /* Slate 500 */
       transition: color 0.15s ease-in-out;
     }
 
     #toggle-password-btn:hover {
-      color: #cbd5e1; /* Slate 300 */
+      color: #cbd5e1;
+      /* Slate 300 */
     }
 
     #toggle-password-btn:focus {
@@ -277,8 +294,13 @@
     }
 
     @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Custom Inline Error Alert */
@@ -287,7 +309,8 @@
       border-radius: 10px;
       background-color: rgba(239, 68, 68, 0.08);
       border: 1px solid rgba(239, 68, 68, 0.2);
-      color: #fca5a5; /* Red 300 */
+      color: #fca5a5;
+      /* Red 300 */
       font-size: 11px;
       display: flex;
       align-items: flex-start;
@@ -302,7 +325,8 @@
     #login-error-container svg {
       width: 14px;
       height: 14px;
-      color: #f87171; /* Red 400 */
+      color: #f87171;
+      /* Red 400 */
       margin-top: 1px;
       flex-shrink: 0;
     }
@@ -323,13 +347,15 @@
 
     .create-account-label {
       font-size: 11px;
-      color: #64748b; /* Slate 500 */
+      color: #64748b;
+      /* Slate 500 */
     }
 
     #create-account-btn {
       font-size: 12px;
       font-weight: 600;
-      color: #818cf8; /* Indigo 400 */
+      color: #818cf8;
+      /* Indigo 400 */
       background: none;
       border: none;
       padding: 0;
@@ -341,7 +367,8 @@
     }
 
     #create-account-btn:hover {
-      color: #a5b4fc; /* Indigo 300 */
+      color: #a5b4fc;
+      /* Indigo 300 */
     }
 
     #create-account-btn:focus {
@@ -354,15 +381,22 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Clipboard List items, cards, states */
     .hidden {
       display: none !important;
     }
-    
+
     /* Footer Logout styles */
     footer {
       padding: 12px;
@@ -407,11 +441,16 @@
 
     /* Custom Share and Delete Buttons */
     .share-btn-custom {
-      background-color: #1e293b; /* Slate 800 */
-      border: 1px solid #334155; /* Slate 700 */
-      color: #cbd5e1; /* Slate 300 */
-      padding: 6px 14px; /* Matches Copy button padding */
-      border-radius: 12px; /* Matches Copy button rounded corners */
+      background-color: #1e293b;
+      /* Slate 800 */
+      border: 1px solid #334155;
+      /* Slate 700 */
+      color: #cbd5e1;
+      /* Slate 300 */
+      padding: 6px 14px;
+      /* Matches Copy button padding */
+      border-radius: 12px;
+      /* Matches Copy button rounded corners */
       font-size: 10px;
       font-weight: 600;
       display: flex;
@@ -422,7 +461,8 @@
     }
 
     .share-btn-custom:hover {
-      background-color: #334155; /* Slate 700 */
+      background-color: #334155;
+      /* Slate 700 */
       color: #ffffff;
     }
 
@@ -431,11 +471,15 @@
     }
 
     .delete-btn-custom {
-      background-color: #1e293b; /* Slate 800 */
-      border: 1px solid #334155; /* Slate 700 */
-      color: #94a3b8; /* Slate 400 */
+      background-color: #1e293b;
+      /* Slate 800 */
+      border: 1px solid #334155;
+      /* Slate 700 */
+      color: #94a3b8;
+      /* Slate 400 */
       padding: 6px;
-      border-radius: 12px; /* Matches Copy button rounded corners */
+      border-radius: 12px;
+      /* Matches Copy button rounded corners */
       transition: all 0.15s ease-in-out;
       cursor: pointer;
       display: flex;
@@ -444,7 +488,8 @@
     }
 
     .delete-btn-custom:hover {
-      background-color: #dc2626 !important; /* Vibrant Red 600 */
+      background-color: #dc2626 !important;
+      /* Vibrant Red 600 */
       border-color: #dc2626 !important;
       color: #ffffff !important;
     }
@@ -460,7 +505,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: rgba(2, 6, 23, 0.85); /* Slate 950 with opacity */
+      background-color: rgba(2, 6, 23, 0.85);
+      /* Slate 950 with opacity */
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 50;
@@ -471,8 +517,10 @@
     }
 
     .share-modal-content {
-      background-color: #0f172a; /* Slate 900 */
-      border: 1px solid #1e293b; /* Slate 800 */
+      background-color: #0f172a;
+      /* Slate 900 */
+      border: 1px solid #1e293b;
+      /* Slate 800 */
       border-radius: 16px;
       padding: 18px;
       width: 100%;
@@ -501,7 +549,8 @@
     .share-modal-close-btn {
       background: none;
       border: none;
-      color: #94a3b8; /* Slate 400 */
+      color: #94a3b8;
+      /* Slate 400 */
       padding: 4px;
       cursor: pointer;
       border-radius: 8px;
@@ -512,7 +561,8 @@
     }
 
     .share-modal-close-btn:hover {
-      background-color: #1e293b; /* Slate 800 */
+      background-color: #1e293b;
+      /* Slate 800 */
       color: #ffffff;
     }
 
@@ -522,7 +572,8 @@
     }
 
     .share-modal-preview {
-      background-color: rgba(2, 6, 23, 0.5); /* Slate 950 opacity */
+      background-color: rgba(2, 6, 23, 0.5);
+      /* Slate 950 opacity */
       border: 1px solid #1e293b;
       padding: 10px;
       border-radius: 10px;
@@ -533,7 +584,8 @@
       font-weight: 750;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b; /* Slate 500 */
+      color: #64748b;
+      /* Slate 500 */
       margin-bottom: 4px;
       display: block;
     }
@@ -541,7 +593,8 @@
     .share-modal-preview-text {
       font-size: 10.5px;
       font-family: monospace;
-      color: #cbd5e1; /* Slate 300 */
+      color: #cbd5e1;
+      /* Slate 300 */
       margin: 0;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -551,7 +604,8 @@
     .share-modal-label {
       font-size: 10px;
       font-weight: 600;
-      color: #94a3b8; /* Slate 400 */
+      color: #94a3b8;
+      /* Slate 400 */
       margin-bottom: 4px;
       display: block;
     }
@@ -567,7 +621,8 @@
       padding: 0 12px;
       padding-right: 32px;
       border-radius: 10px;
-      background-color: #020617; /* Slate 950 */
+      background-color: #020617;
+      /* Slate 950 */
       border: 1px solid #1e293b;
       color: #ffffff;
       font-size: 11.5px;
@@ -576,12 +631,14 @@
     }
 
     .share-modal-input::placeholder {
-      color: #475569; /* Slate 600 */
+      color: #475569;
+      /* Slate 600 */
     }
 
     .share-modal-input:focus {
       outline: none;
-      border-color: #6366f1; /* Indigo 500 */
+      border-color: #6366f1;
+      /* Indigo 500 */
       box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
     }
 
@@ -602,7 +659,8 @@
       font-weight: 750;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b; /* Slate 500 */
+      color: #64748b;
+      /* Slate 500 */
       margin-bottom: 6px;
       display: block;
     }
@@ -705,15 +763,17 @@
     }
   </style>
 </head>
+
 <body>
   <div class="app-container">
-    
+
     <!-- Header -->
     <header>
       <div class="header-logo-container">
         <div class="header-logo">
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
         </div>
         <div class="header-title-container">
@@ -725,7 +785,7 @@
 
     <!-- Dynamic Content Views -->
     <main class="scrollbar-thin">
-      
+
       <!-- Unauthenticated State (Login Screen) -->
       <div id="auth-state" class="hidden animate-fade-in">
         <div class="welcome-header">
@@ -736,7 +796,8 @@
         <!-- Sleek Inline Error Alert -->
         <div id="login-error-container" class="hidden">
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span id="login-error-text"></span>
         </div>
@@ -744,22 +805,27 @@
         <form id="login-form">
           <div class="form-group">
             <label for="login-username" class="form-label">Email or Username</label>
-            <input type="text" id="login-username" required class="input-premium" placeholder="Enter your email or username...">
+            <input type="text" id="login-username" required class="input-premium"
+              placeholder="Enter your email or username...">
           </div>
 
           <div class="form-group">
             <label for="login-password" class="form-label">Password</label>
             <div class="password-wrapper">
-              <input type="password" id="login-password" required class="input-premium" placeholder="Enter your password...">
+              <input type="password" id="login-password" required class="input-premium"
+                placeholder="Enter your password...">
               <button type="button" id="toggle-password-btn" aria-label="Toggle password visibility">
                 <!-- Eye icon (show password) -->
                 <svg id="eye-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
                 <!-- Eye-off icon (hide password) -->
-                <svg id="eye-off-icon" class="hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                <svg id="eye-off-icon" class="hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                  stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
                 </svg>
               </button>
             </div>
@@ -769,7 +835,9 @@
             <!-- Spinner -->
             <svg id="login-spinner" class="spinner-svg hidden" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+              </path>
             </svg>
             <span id="login-btn-text">Login</span>
           </button>
@@ -782,21 +850,25 @@
       </div>
 
       <!-- Loading State Container -->
-      <div id="loading-state" class="flex flex-col items-center justify-center h-full min-h-[250px] text-center gap-3 p-6">
+      <div id="loading-state"
+        class="flex flex-col items-center justify-center h-full min-h-[250px] text-center gap-3 p-6">
         <div class="w-8 h-8 border-[3px] border-slate-800 border-t-indigo-500 rounded-full animate-spin"></div>
         <p class="text-xs text-slate-400 leading-relaxed">Loading clipboard...</p>
       </div>
 
       <!-- Empty State Container -->
-      <div id="empty-state" class="flex flex-col items-center justify-center h-full min-h-[250px] text-center gap-3 p-6 hidden">
+      <div id="empty-state"
+        class="flex flex-col items-center justify-center h-full min-h-[250px] text-center gap-3 p-6 hidden">
         <svg class="w-9 h-9 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" />
         </svg>
         <p class="text-xs text-slate-400 leading-relaxed">No clipboard items found.</p>
       </div>
 
       <!-- Error State Container -->
-      <div id="error-state" class="flex flex-col items-center justify-center h-full min-h-[250px] text-center gap-3 p-6 hidden">
+      <div id="error-state"
+        class="flex flex-col items-center justify-center h-full min-h-[250px] text-center gap-3 p-6 hidden">
         <svg class="w-9 h-9 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
@@ -814,7 +886,8 @@
     <footer id="popup-footer" class="hidden">
       <button id="logout-btn">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
         </svg>
         <span>Logout</span>
       </button>
@@ -823,7 +896,7 @@
     <!-- Share Modal Overlay -->
     <div id="share-modal" class="hidden">
       <div class="share-modal-content scrollbar-thin">
-        
+
         <!-- Modal Header -->
         <div class="share-modal-header">
           <h3 class="share-modal-title">Share Snippet</h3>
@@ -848,7 +921,8 @@
         <div>
           <label for="share-modal-search-input" class="share-modal-label">Search Users</label>
           <div class="share-modal-input-wrapper">
-            <input type="text" id="share-modal-search-input" placeholder="Search by username or email..." class="share-modal-input">
+            <input type="text" id="share-modal-search-input" placeholder="Search by username or email..."
+              class="share-modal-input">
             <div id="share-modal-search-spinner" class="hidden share-modal-spinner"></div>
           </div>
         </div>
@@ -876,4 +950,5 @@
 
   <script src="popup.js"></script>
 </body>
+
 </html>
